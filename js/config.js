@@ -16,21 +16,19 @@ export const APP_CONFIG = {
   priceDisplay: '$19',
   priceLabel: 'One-time payment · Lifetime Pro',
 
-  // Optional static fallback payment link (e.g. Creem Payment Link https://creem.io/payment/prod_xxx?theme=dark
-  // or Gumroad https://yourname.gumroad.com/l/framemint). Leave empty if using dynamic /api/checkout via Creem API.
-  checkoutUrl: '',
+  // Static Creem payment link fallback (works immediately while /api/checkout upgrades to dynamic sessions once CREEM_API_KEY is set)
+  checkoutUrl: 'https://www.creem.io/product/prod_1aIB2AMhhcSCyNSHvoEzfA',
 
-  // Built-in same-origin Cloudflare Pages Functions endpoints (zero CORS, API keys stay server-side)
+  // Built-in same-origin Vercel / Cloudflare Pages Functions endpoints (zero CORS, API keys stay server-side)
   checkoutApiUrl: '/api/checkout',
   licenseApiUrl: '/api/license',
 
-  // Optional: If hosting frontend outside Cloudflare Pages (e.g. GitHub Pages), set your standalone Worker URL here:
+  // Optional: If hosting frontend outside Vercel/Cloudflare Pages, set your standalone Worker URL here:
   standaloneWorkerUrl: '',
 
-  // Set to false once you go live with real Creem / Gumroad payments.
-  // While true, entering the preview key below unlocks Pro locally for testing.
-  allowDemoKey: true,
-  demoLicenseKey: 'FMINT-PRO-PREVIEW-2026',
+  // Production security: preview key disabled so Pro requires a real Creem / Gumroad license key
+  allowDemoKey: false,
+  demoLicenseKey: '',
 
   supportEmail: '3281292160@qq.com',
   siteUrl: 'https://framemint.xiaqiyi77.club',
