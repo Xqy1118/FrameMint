@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://framemint.app/sitemap.xml
+Sitemap: https://framemint-one.vercel.app/sitemap.xml

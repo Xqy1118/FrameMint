@@ -74,7 +74,7 @@ FrameMint 没有后端、没有编译步骤，直接托管在 **Cloudflare Pages
 >
 > Most screenshot tools charge $19–$29/month—which makes no sense when you only launch a few times a year.
 >
-> So I built **FrameMint** (`<你的链接>`):
+> So I built **FrameMint** (`https://framemint-one.vercel.app`):
 > - Runs **100% locally in your browser** (Canvas 2D + client-side ZIP packager, zero image uploads)
 > - Hit `Ctrl+V` to paste any raw screenshot into macOS / iPhone 16 Pro / Pixel frames
 > - Built-in **Privacy Blur tool** to redact keys/emails directly inside the screenshot
@@ -109,7 +109,7 @@ FrameMint 没有后端、没有编译步骤，直接托管在 **Cloudflare Pages
 > • macOS, iPhone 16 Pro & Pixel frames
 > • 1-click Multi-Platform ZIP (PH + App Store + Chrome Store + OG)
 >
-> Try the full studio free (no signup): `<你的链接>`
+> Try the full studio free (no signup): `https://framemint-one.vercel.app`
 > Lifetime Pro is $19 once. RT appreciated! 🚀
 
 ---
