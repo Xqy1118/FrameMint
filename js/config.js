@@ -33,5 +33,5 @@ export const APP_CONFIG = {
   demoLicenseKey: 'FMINT-PRO-PREVIEW-2026',
 
   supportEmail: 'hello@framemint.app',
-  siteUrl: 'https://xiaqiyi77.club',
+  siteUrl: 'https://framemint.xiaqiyi77.club',
 };
