@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameMint — App Store, Product Hunt & Chrome Store Screenshot Studio ($19 Once)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="description" content="Turn raw product screenshots into store-ready Product Hunt, App Store 6.9&quot;, Chrome Web Store, and OpenGraph launch decks in 60 seconds. 100% private in browser. One-time $19." />
+  <meta property="og:title" content="FrameMint — Store-Ready Launch Screenshots in 60 Seconds" />
+  <meta property="og:description" content="Stop paying $29/mo for screenshot generators. Design Product Hunt, App Store & Chrome Web Store decks locally in your browser. $19 one-time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="./assets/og-image.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FrameMint",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web Browser",
+    "description": "Local-first browser studio for generating App Store, Product Hunt, Chrome Web Store, and OpenGraph launch screenshots with built-in privacy blur and batch ZIP export.",
+    "offers": {
+      "@type": "Offer",
+      "price": "19.00",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/landing.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span>FrameMint</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#formats">Store Sizes</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="./studio.html" class="btn btn-primary">Open Studio Free →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="pill">✦ Pay $19 once · Never pay $29/mo for launch screenshots again</div>
+        <h1>Turn raw screenshots into <span>store-ready launch decks</span> in 60 seconds.</h1>
+        <p class="hero-sub">
+          Built for indie hackers, mobile devs, and SaaS founders. Frame your UI, blur sensitive API keys, and batch-export Product Hunt, App Store, Chrome Web Store &amp; OG cards—100% locally in your browser.
+        </p>
+        <div class="hero-ctas">
+          <a href="./studio.html" class="btn btn-primary btn-lg">Launch Studio Free — No Signup</a>
+          <a href="#pricing" class="btn btn-lg">Get Lifetime Pro · $19</a>
+        </div>
+        <div class="hero-trust">
+          <span>🔒 100% client-side (zero uploads)</span>
+          <span>⚡ Works offline</span>
+          <span>📦 Multi-platform ZIP export</span>
+          <span>💳 One-time payment</span>
+        </div>
+
+        <!-- Live Interactive Canvas Preview -->
+        <div class="preview-shell">
+          <div class="preview-bar">
+            <div class="preview-pills" id="heroPlatformPills">
+              <button class="demo-chip active" data-platform="ph-gallery">Product Hunt 1270×760</button>
+              <button class="demo-chip" data-platform="og-social">OG / X Card 1200×630</button>
+              <button class="demo-chip" data-platform="cws-screenshot">Chrome Store 1280×800</button>
+              <button class="demo-chip" data-platform="ios-69">iOS App Store 6.9"</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="preview-swatches" id="heroBgSwatches">
+                <button class="mini-swatch active" data-bg="obsidian-mint" title="Obsidian Mint" style="background:linear-gradient(135deg,#080c12,#0d2224,#10b981);"></button>
+                <button class="mini-swatch" data-bg="paper-studio" title="Editorial Paper" style="background:linear-gradient(135deg,#f7f5f0,#ece8df,#fb923c);"></button>
+                <button class="mini-swatch" data-bg="cobalt-noir" title="Cobalt Noir" style="background:linear-gradient(135deg,#070b18,#1d4ed8);"></button>
+                <button class="mini-swatch" data-bg="sunset-amber" title="Ember Dusk" style="background:linear-gradient(135deg,#1a0e13,#f97316);"></button>
+              </div>
+              <a href="./studio.html" class="btn btn-primary" style="padding:6px 12px;font-size:12.5px;">Customize This Deck →</a>
+            </div>
+          </div>
+          <div class="preview-canvas-stage">
+            <canvas id="heroPreviewCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2>Everything you need on Launch Day. Zero Figma wrestling.</h2>
+          <p>Most screenshot tools lock you into bloated monthly subscriptions or only handle one store. FrameMint ships every visual you need from one fast deck.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3>1-Click Multi-Platform ZIP</h3>
+            <p>Design once, then export your entire 6-slide launch deck simultaneously for Product Hunt, Chrome Web Store, App Store, and OpenGraph in cleanly named folders.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Built-in Privacy Redaction</h3>
+            <p>Accidentally captured a live Stripe key or customer email? Toggle Privacy Blur and drag right over sensitive lines—anchored cleanly inside your screenshot.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Crisp Vector Device Frames</h3>
+            <p>Native Canvas 2D macOS Dark &amp; Light browser windows, Titanium iPhone 16 Pro with Dynamic Island, Pixel Android frames, and elevated glass cards.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Paste with Ctrl+V, Render Locally</h3>
+            <p>Take a screenshot and press Ctrl+V directly onto the canvas. Images never leave your machine—making FrameMint safe for unreleased stealth apps and client dashboards.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎯</div>
+            <h3>Draggable Metric Callout Pills</h3>
+            <p>Add scannable social proof and feature badges ("⚡ 60ms latency", "★ 4.9 Rating") and drag them right onto the canvas for instant conversion lift.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💾</div>
+            <h3>Reusable .framemint.json Projects</h3>
+            <p>Shipping v2.1 next month? Reload your saved JSON deck, paste your new screenshots, sync your theme in one click, and re-export in under a minute.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formats -->
+    <section class="section" id="formats">
+      <div class="container">
+        <div class="section-header">
+          <h2>Pixel-exact presets for every indie distribution channel</h2>
+          <p>Click any preset below to jump straight into the Studio with a ready-made starter deck.</p>
+        </div>
+        <div class="formats-grid">
+          <a href="./product-hunt-screenshots.html" class="format-card">
+            <div class="format-dims">1270 × 760 px</div>
+            <div class="format-name">Product Hunt Gallery</div>
+            <div class="format-note">Optimal 1.67:1 gallery slides + callout badges</div>
+          </a>
+          <a href="./app-store-screenshots.html" class="format-card">
+            <div class="format-dims">1290 × 2796 &amp; iPad 13"</div>
+            <div class="format-name">iOS App Store 6.9"</div>
+            <div class="format-note">Titanium iPhone &amp; iPad Pro frames for App Store Connect</div>
+          </a>
+          <a href="./chrome-web-store-screenshots.html" class="format-card">
+            <div class="format-dims">1280 × 800 &amp; 1400 × 560</div>
+            <div class="format-name">Chrome Web Store</div>
+            <div class="format-note">Store screenshots + Marquee promo tile</div>
+          </a>
+          <a href="./studio.html?template=saas-launch" class="format-card">
+            <div class="format-dims">1200 × 630 &amp; 1080 × 1920</div>
+            <div class="format-name">OG Social &amp; Google Play</div>
+            <div class="format-note">X / LinkedIn link previews &amp; Android Play listings</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2>Simple one-time pricing. No subscription trap.</h2>
+          <p>Try the full Studio right now with zero signup. Upgrade once when you are ready to ship clean, watermark-free assets.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div style="font-weight:700;color:#94a3b8;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;">Free Preview</div>
+              <div style="margin-top:10px;display:flex;align-items:baseline;gap:8px;">
+                <span class="price-amount">$0</span>
+                <span class="price-period">forever · no signup</span>
+              </div>
+            </div>
+            <ul class="check-list">
+              <li><span class="check-mark">✓</span> Full multi-slide Studio editor (up to 6 slides)</li>
+              <li><span class="check-mark">✓</span> All 10 curated backgrounds &amp; device frames</li>
+              <li><span class="check-mark">✓</span> 1 privacy blur box per slide</li>
+              <li><span class="check-mark">✓</span> Single-slide 1x PNG export (with subtle badge)</li>
+            </ul>
+            <a href="./studio.html" class="btn btn-lg" style="width:100%;">Start Designing Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:800;color:#6ee7b7;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;">Lifetime Launch Pass</span>
+                <span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6ee7b7;">BEST VALUE</span>
+              </div>
+              <div style="margin-top:10px;display:flex;align-items:baseline;gap:8px;">
+                <span class="price-amount" id="landingPrice">$19</span>
+                <span class="price-period">one-time · lifetime updates</span>
+              </div>
+            </div>
+            <ul class="check-list">
+              <li><span class="check-mark">✓</span> <strong>Zero watermark</strong> on every exported slide</li>
+              <li><span class="check-mark">✓</span> <strong>2x Retina crisp PNG</strong> high-resolution export</li>
+              <li><span class="check-mark">✓</span> <strong>1-click Full Deck &amp; Multi-Platform Bundle ZIP</strong></li>
+              <li><span class="check-mark">✓</span> Unlimited Privacy Blur redaction boxes</li>
+              <li><span class="check-mark">✓</span> Chrome Web Store Marquee (1400×560) preset</li>
+              <li><span class="check-mark">✓</span> Save &amp; reload reusable <code>.framemint.json</code> projects</li>
+              <li><span class="check-mark">✓</span> Commercial license for unlimited apps &amp; client launches</li>
+            </ul>
+            <a id="landingCheckoutBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" style="width:100%;">
+              Get Lifetime Pro — $19 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Are my product screenshots uploaded to any server?</summary>
+            <p>Never. FrameMint renders 100% locally inside your browser using the HTML5 Canvas 2D API. Even our ZIP archive packager runs completely in-memory on your device.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I activate Lifetime Pro after purchasing?</summary>
+            <p>Right after checkout, you instantly receive a license key by email. Click "Unlock Pro" inside the Studio, paste your key, and all Pro features unlock immediately in your browser.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I use FrameMint for client projects or multiple apps?</summary>
+            <p>Yes! One $19 Lifetime Launch Pass covers unlimited commercial launches, side projects, and client store listings forever.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Why a one-time payment instead of a monthly subscription?</summary>
+            <p>Because you only launch a product or ship a major update a few times a year. Because FrameMint runs locally with zero cloud rendering bills, we pass those savings directly to indie makers.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>FrameMint</strong> · Local-first Launch Visual Studio for Indie Makers</div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="./studio.html" style="color:inherit;text-decoration:none;">Studio</a>
+        <a href="./product-hunt-screenshots.html" style="color:inherit;text-decoration:none;">Product Hunt Maker</a>
+        <a href="./app-store-screenshots.html" style="color:inherit;text-decoration:none;">App Store Maker</a>
+        <a href="./chrome-web-store-screenshots.html" style="color:inherit;text-decoration:none;">Chrome Store Maker</a>
+        <a href="#pricing" style="color:inherit;text-decoration:none;">Pricing</a>
+        <a href="./terms.html" style="color:inherit;text-decoration:none;">Terms</a>
+        <a href="./privacy.html" style="color:inherit;text-decoration:none;">Privacy</a>
+        <a href="./refund.html" style="color:inherit;text-decoration:none;">Refund Policy</a>
+        <a id="supportMailLink" href="mailto:hello@framemint.app" style="color:inherit;text-decoration:none;">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://framemint.app/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://framemint.app/studio.html</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://framemint.app/product-hunt-screenshots.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://framemint.app/app-store-screenshots.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://framemint.app/chrome-web-store-screenshots.html</loc>
+    <priority>0.9</priority>
+  </url>
+</urlset>

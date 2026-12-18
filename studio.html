@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameMint Studio — App Store, Product Hunt & Chrome Store Screenshot Builder</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <meta name="description" content="Design crisp Product Hunt, App Store, Chrome Web Store, and OpenGraph launch screenshots 100% locally in your browser." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="./index.html" class="brand-link" title="Back to FrameMint Home">
+          <span class="brand-mark">F</span>
+          <span>FrameMint</span>
+        </a>
+        <select id="platformSelect" class="select-pill" aria-label="Target Platform Size"></select>
+        <select id="templateSelect" class="select-pill" aria-label="Starter Template">
+          <option value="">Load Starter Kit…</option>
+        </select>
+      </div>
+
+      <div class="topbar-right">
+        <button id="undoBtn" class="btn btn-ghost btn-sm" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button id="redoBtn" class="btn btn-ghost btn-sm" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button id="importProjectBtn" class="btn btn-ghost btn-sm" title="Load saved .framemint.json project">Load JSON</button>
+        <button id="saveProjectBtn" class="btn btn-ghost btn-sm" title="Save deck as .framemint.json">Save JSON</button>
+        <button id="proStatusBtn" class="btn btn-pro btn-sm">Unlock Pro · $19</button>
+        <button id="copyClipboardBtn" class="btn btn-sm" title="Copy current slide PNG to clipboard">Copy PNG</button>
+        <button id="quickExportPngBtn" class="btn btn-sm">Export PNG</button>
+        <button id="quickExportZipBtn" class="btn btn-primary btn-sm">Export Deck ZIP</button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio -->
+    <main class="workspace">
+      <!-- Left Rail: Slides -->
+      <aside class="slides-rail">
+        <div class="rail-header">
+          <span class="rail-title">Launch Deck (<span id="slideCount">3</span>/6)</span>
+          <button id="addSlideBtn" class="btn btn-sm">+ Slide</button>
+        </div>
+        <div id="slidesList" class="slides-list"></div>
+        <div class="rail-footer">
+          <button id="syncThemeBtn" class="btn btn-sm btn-full" title="Apply current slide background, pattern & font to every slide">
+            Sync Theme to All Slides
+          </button>
+          <p class="paste-hint">Tip: Drag any screenshot onto the canvas or press <strong>Ctrl+V</strong> to paste.</p>
+        </div>
+      </aside>
+
+      <!-- Center Stage -->
+      <section class="stage-area" id="stageDropZone">
+        <div class="stage-toolbar">
+          <div class="stage-toolbar-group">
+            <button id="uploadImageBtn" class="btn btn-sm">Upload Screenshot</button>
+            <button id="blurModeBtn" class="btn btn-sm btn-toggle" title="Click and drag over sensitive text to blur it">
+              Privacy Blur Tool
+            </button>
+            <button id="resetDemoBtn" class="btn btn-ghost btn-sm">Use Demo Screen</button>
+          </div>
+          <div class="stage-toolbar-group">
+            <span id="stageDimsBadge" class="stage-badge">1270 × 760 px</span>
+            <span id="stageModeHint" class="stage-badge">Drag callouts on canvas</span>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <canvas id="studioCanvas"></canvas>
+            <div class="blur-draft-rect" id="blurDraftRect"></div>
+          </div>
+          <div class="stage-drop-overlay" id="dropOverlay">
+            <div style="font-size:18px;font-weight:800;color:#6ee7b7;">Drop your screenshot here</div>
+            <div style="font-size:13px;color:#94a3b8;">Processed 100% locally in your browser · Never uploaded</div>
+          </div>
+        </div>
+
+        <div class="stage-status">
+          <span id="statusLeft">100% local rendering · Zero uploads</span>
+          <span id="statusRight">Free preview · Upgrade for watermark-free 2x Retina & ZIP bundles</span>
+        </div>
+      </section>
+
+      <!-- Right Inspector -->
+      <aside class="inspector">
+        <div class="inspector-tabs" role="tablist">
+          <button class="tab-btn active" data-tab="content">Content</button>
+          <button class="tab-btn" data-tab="style">Style</button>
+          <button class="tab-btn" data-tab="overlays">Badges</button>
+          <button class="tab-btn" data-tab="export">Export</button>
+        </div>
+
+        <div class="inspector-body">
+          <!-- TAB 1: CONTENT -->
+          <div class="tab-pane active" data-pane="content">
+            <div class="field-group">
+              <label class="field-label">Screenshot Image</label>
+              <div class="upload-box" id="inspectorUploadBox">
+                <div style="font-weight:700;color:#f8fafc;margin-bottom:3px;">Click to Upload or Ctrl+V</div>
+                <div style="font-size:11.5px;color:#94a3b8;">PNG, JPG, WebP · Stays on your device</div>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="eyebrowInput">Eyebrow Pill</label>
+              <input id="eyebrowInput" class="input" type="text" placeholder="e.g. LAUNCHING ON PRODUCT HUNT" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="headlineInput">Headline</label>
+              <textarea id="headlineInput" class="textarea" rows="2" placeholder="Bold benefit headline..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="subtitleInput">Subtitle</label>
+              <textarea id="subtitleInput" class="textarea" rows="3" placeholder="Short supporting copy..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="browserUrlInput">macOS Window URL Bar</label>
+              <input id="browserUrlInput" class="input" type="text" placeholder="app.yourproduct.io" />
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <label class="field-label">Demo Screen Preset</label>
+              <div class="chip-grid" id="demoSceneChips">
+                <button class="chip-btn" data-scene="analytics">SaaS Dashboard</button>
+                <button class="chip-btn" data-scene="settings">API Keys View</button>
+                <button class="chip-btn" data-scene="kanban">Launch Board</button>
+                <button class="chip-btn" data-scene="mobile-focus">iOS Focus App</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: STYLE -->
+          <div class="tab-pane" data-pane="style">
+            <div class="field-group">
+              <label class="field-label">Slide Layout</label>
+              <div class="chip-grid" id="layoutChips"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Device Frame</label>
+              <div class="chip-grid" id="frameChips"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <label class="field-label">Background Studio Palette</label>
+              <div class="swatch-grid" id="bgSwatches"></div>
+            </div>
+
+            <div class="field-group" id="customGradientControls" style="display:none;">
+              <div class="field-row">
+                <label class="field-label">Custom Gradient Colors</label>
+                <span class="field-val" id="angleVal">135°</span>
+              </div>
+              <div class="field-row">
+                <input id="customColorA" type="color" value="#0f172a" style="flex:1;height:32px;border:none;background:none;cursor:pointer;" />
+                <input id="customColorB" type="color" value="#0d9488" style="flex:1;height:32px;border:none;background:none;cursor:pointer;" />
+              </div>
+              <input id="customAngleRange" class="range-slider" type="range" min="0" max="360" step="5" value="135" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Backdrop Pattern & Grain</label>
+              <div class="chip-grid chip-grid-3" id="patternChips">
+                <button class="chip-btn" data-pattern="none">Clean</button>
+                <button class="chip-btn" data-pattern="grid">Grid</button>
+                <button class="chip-btn" data-pattern="dots">Dots</button>
+              </div>
+              <label class="field-row" style="margin-top:6px;cursor:pointer;">
+                <span class="field-label">Subtle Film Grain</span>
+                <input id="grainToggle" type="checkbox" checked />
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <label class="field-label">Typography Pairing</label>
+              <div class="chip-grid chip-grid-3" id="fontChips"></div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Headline Scale</label>
+                <span class="field-val" id="headlineScaleVal">100%</span>
+              </div>
+              <input id="headlineScaleRange" class="range-slider" type="range" min="0.7" max="1.35" step="0.05" value="1" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Device Scale</label>
+                <span class="field-val" id="deviceScaleVal">100%</span>
+              </div>
+              <input id="deviceScaleRange" class="range-slider" type="range" min="0.7" max="1.3" step="0.02" value="1" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Device Tilt Angle</label>
+                <span class="field-val" id="deviceTiltVal">0°</span>
+              </div>
+              <input id="deviceTiltRange" class="range-slider" type="range" min="-10" max="10" step="1" value="0" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Corner Radius</label>
+                <span class="field-val" id="radiusVal">18px</span>
+              </div>
+              <input id="radiusRange" class="range-slider" type="range" min="0" max="36" step="2" value="18" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Shadow Depth</label>
+                <span class="field-val" id="shadowVal">85%</span>
+              </div>
+              <input id="shadowRange" class="range-slider" type="range" min="0" max="1" step="0.05" value="0.85" />
+            </div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Device Nudge (X / Y)</label>
+                <button id="resetNudgeBtn" class="btn btn-ghost btn-sm" style="padding:2px 6px;font-size:11px;">Center</button>
+              </div>
+              <div class="field-row">
+                <input id="offsetXRange" class="range-slider" type="range" min="-0.4" max="0.4" step="0.02" value="0" aria-label="Horizontal offset" />
+                <input id="offsetYRange" class="range-slider" type="range" min="-0.4" max="0.4" step="0.02" value="0" aria-label="Vertical offset" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: CALLOUTS & PRIVACY BLUR -->
+          <div class="tab-pane" data-pane="overlays">
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Floating Callout Badges</label>
+                <button id="addCalloutBtn" class="btn btn-sm">+ Add Badge</button>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;line-height:1.45;">
+                Drag any badge directly on the canvas to position it over your screenshot.
+              </p>
+              <div id="calloutsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Privacy Redaction Blurs</label>
+                <button id="toggleBlurFromPanelBtn" class="btn btn-sm">Draw Blur Box</button>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;line-height:1.45;">
+                Hide API keys, emails, or customer revenue before posting on X or Product Hunt.
+              </p>
+              <div id="redactionsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: EXPORT -->
+          <div class="tab-pane" data-pane="export">
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Export Resolution</label>
+                <span class="pro-tag">2x Pro</span>
+              </div>
+              <div class="chip-grid" id="exportScaleChips">
+                <button class="chip-btn active" data-scale="1">1x Standard</button>
+                <button class="chip-btn" data-scale="2">2x Retina Crisp</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <button id="exportSingleBtn" class="btn btn-full">Download Current Slide PNG</button>
+              <button id="exportDeckZipBtn" class="btn btn-primary btn-full">Download Full Deck ZIP</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field-group">
+              <div class="field-row">
+                <label class="field-label">Multi-Platform Launch Bundle</label>
+                <span class="pro-tag">Pro</span>
+              </div>
+              <p style="font-size:11.5px;color:#64748b;line-height:1.45;">
+                Export every slide across multiple stores in one organized ZIP archive.
+              </p>
+              <div class="bundle-check-list" id="bundleCheckList"></div>
+              <button id="exportBundleZipBtn" class="btn btn-pro btn-full" style="margin-top:6px;">
+                Export Multi-Platform Bundle ZIP
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input id="imageFileInput" type="file" accept="image/*" hidden />
+  <input id="projectFileInput" type="file" accept="application/json,.json" hidden />
+
+  <!-- Pro Upgrade & License Modal -->
+  <div class="modal-backdrop" id="proModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="pro-tag">Lifetime Launch Pass</span>
+          <h2 class="modal-title" id="proModalTitle" style="margin-top:6px;">Upgrade to FrameMint Pro · $19</h2>
+          <p class="modal-sub">Pay once. No recurring subscription. Use for unlimited launches forever.</p>
+        </div>
+        <button id="closeProModalBtn" class="icon-mini-btn" aria-label="Close">✕</button>
+      </div>
+
+      <ul class="perk-list">
+        <li><span class="perk-check">✓</span> Zero watermark on all exported launch assets</li>
+        <li><span class="perk-check">✓</span> 2x Retina ultra-crisp PNG exports</li>
+        <li><span class="perk-check">✓</span> 1-click Full Deck &amp; Multi-Platform Bundle ZIP</li>
+        <li><span class="perk-check">✓</span> Unlimited Privacy Blur boxes + Chrome Marquee preset</li>
+        <li><span class="perk-check">✓</span> Save &amp; reload reusable <code>.framemint.json</code> templates</li>
+      </ul>
+
+      <div id="proUnlockedState" style="display:none;background:rgba(16,185,129,0.1);border:1px solid rgba(52,211,153,0.35);border-radius:12px;padding:14px;">
+        <div style="font-weight:700;color:#6ee7b7;margin-bottom:4px;">Lifetime Pro Active</div>
+        <div id="activeLicenseMeta" style="font-size:12px;color:#cbd5e1;margin-bottom:10px;"></div>
+        <button id="deactivateLicenseBtn" class="btn btn-danger btn-sm">Remove License from This Browser</button>
+      </div>
+
+      <div id="proPurchaseState" style="display:flex;flex-direction:column;gap:12px;">
+        <a id="checkoutLinkBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full" style="padding:11px 14px;font-size:14px;text-decoration:none;">
+          Get Lifetime Pro — $19 One-Time →
+        </a>
+
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <label class="field-label" for="licenseKeyInput">Already bought a key? Activate here</label>
+            <button id="fillDemoKeyBtn" class="btn btn-ghost btn-sm" style="display:none;padding:2px 6px;font-size:11px;">Fill Preview Key</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="licenseKeyInput" class="input" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" />
+            <button id="activateKeyBtn" class="btn btn-primary">Activate</button>
+          </div>
+          <div id="licenseMsg" class="license-msg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="./js/studio.js"></script>
+</body>
+</html>

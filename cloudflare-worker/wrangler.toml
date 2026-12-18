@@ -1,0 +1,8 @@
+name = "framemint-license-proxy"
+main = "license-proxy.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://framemint.pages.dev"
+# Set CREEM_API_KEY (recommended) or GUMROAD_PRODUCT_ID in Cloudflare Dashboard Secrets
+

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Successful — Activate FrameMint Pro</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/landing.css" />
+  <style>
+    .success-wrap {
+      max-width: 560px;
+      margin: 72px auto;
+      padding: 36px;
+      background: var(--bg-card);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 22px;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 18px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .key-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .key-input {
+      flex: 1;
+      background: #070b11;
+      border: 1px solid var(--border-hi);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .key-input:focus {
+      border-color: var(--mint);
+    }
+    .status-note {
+      margin-top: 12px;
+      font-size: 13px;
+      min-height: 20px;
+    }
+    .status-note.error { color: #fda4af; }
+    .status-note.success { color: #6ee7b7; }
+    @media (max-width: 540px) {
+      .key-form { flex-direction: column; }
+      .success-wrap { margin: 32px 16px; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand"><span class="brand-mark">F</span><span>FrameMint</span></a>
+      <a href="./studio.html" class="btn">Back to Studio</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="success-wrap">
+      <div class="success-icon">✓</div>
+      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.03em;">
+        Thank you for going Pro!
+      </h1>
+      <p style="color:var(--muted);margin-top:10px;font-size:15px;">
+        Your receipt and <strong>Lifetime License Key</strong> have been sent to your email. Paste your key below to unlock watermark-free 2x Retina &amp; multi-platform ZIP exports right now.
+      </p>
+
+      <form class="key-form" id="activateForm">
+        <input id="keyInput" class="key-input" type="text" placeholder="Paste your License Key here..." autocomplete="off" />
+        <button id="activateBtn" type="submit" class="btn btn-primary">Activate Pro →</button>
+      </form>
+      <div id="statusNote" class="status-note"></div>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--dim);">
+        Didn't see the email yet? Check spam or activate later anytime inside <a href="./studio.html" style="color:#6ee7b7;">FrameMint Studio</a>.
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { verifyAndActivateLicense } from './js/license.js';
+
+    const form = document.getElementById('activateForm');
+    const keyInput = document.getElementById('keyInput');
+    const activateBtn = document.getElementById('activateBtn');
+    const statusNote = document.getElementById('statusNote');
+
+    async function runActivation(key) {
+      activateBtn.disabled = true;
+      activateBtn.textContent = 'Activating…';
+      statusNote.textContent = '';
+      statusNote.className = 'status-note';
+
+      const res = await verifyAndActivateLicense(key);
+      activateBtn.disabled = false;
+      activateBtn.textContent = 'Activate Pro →';
+
+      statusNote.textContent = res.message;
+      statusNote.className = `status-note ${res.ok ? 'success' : 'error'}`;
+
+      if (res.ok) {
+        setTimeout(() => {
+          window.location.href = './studio.html';
+        }, 900);
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runActivation(keyInput.value);
+    });
+
+    // Auto-fill & activate if redirected with ?license_key=...
+    const params = new URLSearchParams(window.location.search);
+    const urlKey = params.get('license_key') || params.get('key');
+    if (urlKey) {
+      keyInput.value = urlKey;
+      runActivation(urlKey);
+    }
+  </script>
+</body>
+</html>
