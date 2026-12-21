@@ -4,8 +4,18 @@
 // Set in Vercel Dashboard -> Project Settings -> Environment Variables:
 // - Creem (Recommended - Alipay payout supported):
 //     CREEM_API_KEY = creem_xxx (or creem_test_xxx)
+//     CREEM_PRODUCT_ID = prod_xxx (optional; defaults to the live FrameMint
+//       product below. Set it when using a test key, whose product ID differs.)
 // - Gumroad:
 //     GUMROAD_PRODUCT_ID = your_gumroad_product_id
+
+const LIVE_FRAMEMINT_PRODUCT_ID = 'prod_1aIB2AMhhcSCyNSHvoEzfA';
+
+function errorMessage(data, fallback) {
+  const message = data && (data.message || data.error);
+  if (Array.isArray(message)) return message.join('; ') || fallback;
+  return message || fallback;
+}
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -61,52 +71,97 @@ module.exports = async function handler(req, res) {
     if (creemApiKey) {
       const isTest = String(creemApiKey).startsWith('creem_test_');
       const apiBase = isTest ? 'https://test-api.creem.io/v1' : 'https://api.creem.io/v1';
+      // Creem finds keys for other products in the same store too, so every
+      // answer must be checked against the FrameMint product ID.
+      const expectedProductId =
+        process.env.CREEM_PRODUCT_ID || (isTest ? '' : LIVE_FRAMEMINT_PRODUCT_ID);
+      const productMatches = (data) =>
+        !expectedProductId || data.product_id === expectedProductId;
+      const wrongProduct = () =>
+        res.status(400).json({
+          valid: false,
+          provider: 'creem',
+          error: 'This license key is not for FrameMint Lifetime Pro.',
+        });
+
+      const creemPost = async (path, payload) => {
+        const resp = await fetch(`${apiBase}${path}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': creemApiKey,
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await resp.json().catch(() => ({}));
+        return { resp, data };
+      };
 
       if (action === 'deactivate') {
         if (!instanceId) {
           return res.status(200).json({ ok: true, deactivated: true });
         }
-        const resp = await fetch(`${apiBase}/licenses/deactivate`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': creemApiKey,
-          },
-          body: JSON.stringify({ key, instance_id: instanceId }),
+        const check = await creemPost('/licenses/validate', {
+          key,
+          instance_id: instanceId,
+        });
+        if (check.resp.ok && !productMatches(check.data)) {
+          return wrongProduct();
+        }
+        const { resp } = await creemPost('/licenses/deactivate', {
+          key,
+          instance_id: instanceId,
         });
         return res.status(200).json({ ok: resp.ok, deactivated: resp.ok });
       }
 
-      if (action === 'validate' && instanceId) {
-        const resp = await fetch(`${apiBase}/licenses/validate`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key': creemApiKey,
-          },
-          body: JSON.stringify({ key, instance_id: instanceId }),
-        });
-        const data = await resp.json().catch(() => ({}));
-        const valid = Boolean(resp.ok && (data.status === 'active' || data.valid === true));
+      if (action === 'validate') {
+        const payload = instanceId ? { key, instance_id: instanceId } : { key };
+        const { resp, data } = await creemPost('/licenses/validate', payload);
+        if (resp.ok && !productMatches(data)) {
+          return wrongProduct();
+        }
+        const valid = Boolean(
+          resp.ok &&
+            data.status === 'active' &&
+            (!instanceId || data.instance?.status === 'active')
+        );
         return res.status(valid ? 200 : 400).json({
           valid,
           provider: 'creem',
           plan: 'Lifetime Pro',
           instance_id: data.instance?.id || instanceId,
-          error: valid ? undefined : data.message || data.error || 'License key is not active.',
+          error: valid
+            ? undefined
+            : errorMessage(data, 'License key is not active.'),
         });
       }
 
-      // Activate
-      const resp = await fetch(`${apiBase}/licenses/activate`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': creemApiKey,
-        },
-        body: JSON.stringify({ key, instance_name: instanceName }),
+      // Activate: confirm the key belongs to FrameMint before spending an
+      // activation on it. A fresh key reports status "inactive" here.
+      const check = await creemPost('/licenses/validate', { key });
+      if (!check.resp.ok) {
+        return res.status(400).json({
+          valid: false,
+          provider: 'creem',
+          error: errorMessage(check.data, 'Invalid or inactive Creem license key.'),
+        });
+      }
+      if (!productMatches(check.data)) {
+        return wrongProduct();
+      }
+      if (check.data.status !== 'active' && check.data.status !== 'inactive') {
+        return res.status(400).json({
+          valid: false,
+          provider: 'creem',
+          error: 'Invalid or inactive Creem license key.',
+        });
+      }
+
+      const { resp, data } = await creemPost('/licenses/activate', {
+        key,
+        instance_name: instanceName,
       });
-      const data = await resp.json().catch(() => ({}));
       const active = Boolean(
         resp.ok && (data.status === 'active' || data.instance?.status === 'active')
       );
@@ -115,8 +170,20 @@ module.exports = async function handler(req, res) {
         return res.status(400).json({
           valid: false,
           provider: 'creem',
-          error: data.message || data.error || 'Invalid or inactive Creem license key.',
+          error: errorMessage(data, 'Invalid or inactive Creem license key.'),
         });
+      }
+
+      if (!productMatches(data)) {
+        // Should not happen after the check above; undo the activation so a
+        // foreign key does not lose a device slot.
+        if (data.instance?.id) {
+          await creemPost('/licenses/deactivate', {
+            key,
+            instance_id: data.instance.id,
+          }).catch(() => {});
+        }
+        return wrongProduct();
       }
 
       return res.status(200).json({
